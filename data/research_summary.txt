@@ -1,0 +1,21 @@
+Research Summary: Effects of Urban Green Space on Community Well-Being
+
+Study Background
+
+Over the course of the past several decades, a growing and increasingly robust body of academic research has, quite consistently, pointed toward a meaningful and statistically significant relationship between access to urban green spaces and a wide range of positive community outcomes. This particular study, which was conducted across twelve mid-sized metropolitan areas in North America over a period of eighteen months, sought to further examine and, where possible, quantify this relationship using a mixed-methods research approach.
+
+Methodology
+
+Researchers surveyed a total of 3,240 residents living within a one-mile radius of designated urban parks, and compared their self-reported well-being scores against a matched control group of 3,180 residents living in comparable neighborhoods without nearby access to green space. It should be noted that considerable care was taken to control for a variety of potentially confounding socioeconomic variables, including household income, education level, and housing density.
+
+Key Findings
+
+Residents living within a one-mile radius of urban green space reported a 23 percent higher average well-being score compared to the control group. Additionally, and perhaps somewhat unsurprisingly, rates of self-reported physical activity were found to be substantially higher among the green-space-proximate group, with 68 percent reporting regular outdoor exercise compared to just 41 percent in the control group. Interestingly, and this is a finding that the research team found particularly noteworthy, the positive well-being effect was found to be considerably more pronounced among residents in lower-income neighborhoods, suggesting that access to green space may play an outsized and disproportionately beneficial role for economically disadvantaged communities.
+
+Limitations
+
+As is the case with essentially all observational studies of this general nature, it is important to acknowledge that causation cannot be definitively established, and that self-selection bias may play some role, given that individuals who already place a high value on outdoor activity may be more inclined to choose to live near parks in the first place.
+
+Policy Implications
+
+Taken as a whole, the findings of this study lend meaningful additional support to the general policy argument that municipal governments should prioritize and, where feasible, expand investment in the development and ongoing maintenance of accessible urban green spaces, particularly within lower-income neighborhoods, as a relatively cost-effective public health intervention.
