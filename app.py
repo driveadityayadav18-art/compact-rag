@@ -127,7 +127,7 @@ with tab_race:
             naive_context = "\n\n".join(c["text"] for c in chunks)
 
             with Timer() as t_compress:
-                compressed_context, kept, all_scored = compress_chunks(
+                compressed_context, kept, all_scored, entity_binding_events = compress_chunks(
                     query, chunks, relevance_threshold=threshold
                 )
 
@@ -188,6 +188,18 @@ with tab_race:
                 naive_total_ms, compressed_total_ms,
                 t_retrieve.elapsed_ms, t_compress.elapsed_ms,
             )
+            # Attach entity-binding summary to the run record so it shows
+            # in the Metrics tab dataframe and CSV export.
+            record["entity_binding_pullbacks"] = sum(
+                1 for e in entity_binding_events if e["action"] == "pulled_back"
+            )
+            record["entity_binding_dropped"] = sum(
+                1 for e in entity_binding_events if e["action"] == "dropped"
+            )
+            record["entity_binding_detail"] = [
+                f"{e['action']}: '{e['referencing_sentence'][:60]}...' ← '{(e['antecedent_sentence'] or '')[:60]}...'"
+                for e in entity_binding_events
+            ]
             log_run(st, record)
 
         st.divider()
@@ -205,7 +217,7 @@ with tab_race:
                 b_naive_context = "\n\n".join(c["text"] for c in b_chunks)
 
                 with Timer() as bt_compress:
-                    b_compressed_context, _, _ = compress_chunks(bq, b_chunks, relevance_threshold=threshold)
+                    b_compressed_context, _, _, b_eb_events = compress_chunks(bq, b_chunks, relevance_threshold=threshold)
 
                 with Timer() as bt_naive_gen:
                     b_naive_answer = generate_answer(bq, b_naive_context)
@@ -222,6 +234,16 @@ with tab_race:
                     b_naive_total_ms, b_compressed_total_ms,
                     bt_retrieve.elapsed_ms, bt_compress.elapsed_ms,
                 )
+                b_record["entity_binding_pullbacks"] = sum(
+                    1 for e in b_eb_events if e["action"] == "pulled_back"
+                )
+                b_record["entity_binding_dropped"] = sum(
+                    1 for e in b_eb_events if e["action"] == "dropped"
+                )
+                b_record["entity_binding_detail"] = [
+                    f"{e['action']}: '{e['referencing_sentence'][:60]}...' ← '{(e['antecedent_sentence'] or '')[:60]}...'"
+                    for e in b_eb_events
+                ]
                 log_run(st, b_record)
             progress.progress(1.0, text="Benchmark complete.")
             st.success(f"Ran {len(BENCHMARK_QUERIES)} queries — check the Metrics Dashboard tab for the averaged results.")
